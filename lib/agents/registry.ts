@@ -134,7 +134,7 @@ export async function runAgentTeam(
   const stepResults = { planner: plan, researcher: research, engineer: engineering, reviewer: review, operator };
   const agentStatuses = agentRoles.map((agent) => {
     const result = stepResults[agent.id as keyof typeof stepResults];
-    return { id: agent.id, name: agent.name, status: result.status };
+    return { id: agent.id, name: agent.name, status: result.status, ...(result.error ? { error: result.error } : {}) };
   });
   const failed = agentStatuses.filter((agent) => agent.status === "failed").length;
 
@@ -164,9 +164,10 @@ export async function runAgentTeam(
   ], provider, 9000);
 
   const fallback = [operator, engineering, research, plan, review].find((item) => item.status === "completed");
+  const firstFailure = [operator, engineering, research, plan, review, synthesis].find((item) => item.status === "failed");
   const summary = synthesis.status === "completed"
     ? synthesis.text
-    : fallback?.text || "تعذر إعداد إجابة نهائية لهذه المهمة. حاول مرة أخرى أو فعّل وكيلاً إضافياً من لوحة الإدارة.";
+    : fallback?.text || firstFailure?.error || "تعذر إعداد إجابة نهائية لهذه المهمة. حاول مرة أخرى أو فعّل وكيلاً إضافياً من لوحة الإدارة.";
 
   return {
     summary,
