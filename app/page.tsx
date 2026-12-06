@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Activity, BrainCircuit, Code2, Files, Globe2, Menu, Mic2, Network, Plus, Search, Send, Settings2, ShieldCheck, Sparkles, Trash2, Workflow, X, Rocket, Bell, Moon, Paperclip, Image as ImageIcon, SlidersHorizontal } from "lucide-react";
+import { BrainCircuit, Code2, Files, Globe2, Menu, Mic2, Network, Plus, Search, Send, Settings2, ShieldCheck, Sparkles, Trash2, Workflow, X, Rocket, Bell, Moon, Paperclip, Image as ImageIcon, SlidersHorizontal } from "lucide-react";
 type Message = { role: "user" | "assistant"; content: string };
 type Chat = { id: string; title: string; messages: Message[]; updatedAt: number };
 const STORE_KEY = "nexora-local-chats-v1";
