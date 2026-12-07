@@ -23,7 +23,7 @@ export function getProviderConfig(providerValue?: string): ProviderConfig {
   }
   const provider = requested as ProviderName;
   if (provider === "google") {
-    const configuredModel = process.env.GOOGLE_MODEL?.trim();
+    const configuredModel = process.env.GOOGLE_MODEL?.trim().replace(/^models\//, "");
     const model = !configuredModel || configuredModel === "gemini-3.8-flash" ? "gemini-4-hydrogen" : configuredModel;
     return { provider, model, apiKey: process.env.GOOGLE_API_KEY || "" };
   }

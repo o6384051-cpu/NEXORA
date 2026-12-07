@@ -51,7 +51,7 @@ async function githubInstallationCheck() {
 
 async function providerCheck() {
   const provider = process.env.AI_PROVIDER || "openai";
-  const configuredGoogleModel = process.env.GOOGLE_MODEL?.trim();
+  const configuredGoogleModel = process.env.GOOGLE_MODEL?.trim().replace(/^models\//, "");
   const model = provider === "google"
     ? (!configuredGoogleModel || configuredGoogleModel === "gemini-3.8-flash" ? "gemini-4-hydrogen" : configuredGoogleModel)
     : provider === "anthropic"
